@@ -52,9 +52,79 @@ body {
   margin: 0;
 }
 
+html,
+body,
+main,
+a,
+button {
+  cursor: url("/arrow-cursor.svg") 2 2, auto;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: url("/arrow-cursor.svg") 2 2, pointer;
+}
+
+.theme-light,
+.theme-light * {
+  cursor: url("/arrow-cursor-light.svg") 2 2, auto;
+}
+
 a {
   color: inherit;
   text-decoration: none;
+}
+
+main a,
+main button,
+.hover-card,
+.hover-row,
+.hover-chip {
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+main a:hover,
+main button:hover {
+  color: var(--accent);
+}
+
+main h1,
+main h2,
+main h3,
+main p {
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+main h1:hover,
+main h2:hover,
+main h3:hover,
+main p:hover {
+  color: var(--accent);
+}
+
+main a:focus-visible,
+main button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.hover-card:hover,
+.hover-row:hover,
+.hover-chip:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 10%, transparent);
+  transform: translateY(-3px);
+}
+
+.hover-chip:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  transform: translateY(-2px);
 }
 
 .theme-toggle {
@@ -91,6 +161,14 @@ a {
 
 .theme-light .theme-toggle .theme-moon {
   display: inline-flex;
+}
+
+.theme-light .project-dark-preview {
+  display: none;
+}
+
+.theme-dark .project-light-preview {
+  display: none;
 }
 
 .data-flow-primary {

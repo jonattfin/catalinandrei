@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   Badge,
   Box,
@@ -96,6 +97,201 @@ const systems = [
   { label: "Runtime", value: "Docker / Kubernetes" },
   { label: "Cloud", value: "Azure / AWS" },
 ];
+
+const projects = [
+  {
+    title: "Placeholder project one",
+    description:
+      "A focused product interface designed around clear workflows, fast data discovery, and reliable system interactions.",
+    screenshots: [
+      "/project-placeholder-1.svg",
+      "/project-placeholder-1-alt.svg",
+    ],
+    technologies: ["React", "Next.js", "TypeScript"],
+  },
+  {
+    title: "Placeholder project two",
+    description:
+      "A scalable application concept connecting polished frontend experiences to distributed services and operational data.",
+    screenshots: [
+      "/project-placeholder-2.svg",
+      "/project-placeholder-2-alt.svg",
+    ],
+    technologies: [".NET", "PostgreSQL", "Docker"],
+  },
+];
+
+function ProjectCard({
+  project,
+  index,
+}: {
+  project: (typeof projects)[number];
+  index: number;
+}) {
+  const [activeScreenshot, setActiveScreenshot] = useState(0);
+
+  const showPrevious = () => {
+    setActiveScreenshot((current) =>
+      current === 0 ? project.screenshots.length - 1 : current - 1,
+    );
+  };
+
+  const showNext = () => {
+    setActiveScreenshot((current) =>
+      (current + 1) % project.screenshots.length,
+    );
+  };
+
+  return (
+    <Box
+      className="hover-card"
+      border="1px solid var(--line)"
+      rounded="sm"
+      bg="var(--panel)"
+      overflow="hidden"
+      transition="all 180ms ease"
+      _hover={{ borderColor: "var(--accent)", transform: "translateY(-3px)" }}
+    >
+      <Box position="relative" aspectRatio="16 / 10" bg="var(--page)" overflow="hidden">
+        {project.screenshots.map((screenshot, screenshotIndex) => (
+          [
+            {
+              src: screenshot,
+              className: "project-dark-preview",
+            },
+            {
+              src: screenshot.replace(".svg", "-light.svg"),
+              className: "project-light-preview",
+            },
+          ].map((preview) => (
+            <Image
+              key={preview.src}
+              className={preview.className}
+              src={preview.src}
+              alt={`${project.title} screenshot ${screenshotIndex + 1}`}
+              fill
+              style={{
+                objectFit: "cover",
+                opacity: activeScreenshot === screenshotIndex ? 1 : 0,
+                transition: "opacity 220ms ease",
+              }}
+            />
+          ))
+        ))}
+        <Box
+          position="absolute"
+          top={4}
+          left={4}
+          px={2}
+          py={1}
+          rounded="sm"
+          bg="var(--panel)"
+          border="1px solid var(--line)"
+          fontSize="3xs"
+          fontWeight="800"
+          letterSpacing="0.12em"
+          color="var(--accent)"
+        >
+          PROJECT_{String(index + 1).padStart(2, "0")}
+        </Box>
+
+        <Flex
+          position="absolute"
+          right={4}
+          bottom={4}
+          align="center"
+          gap={2}
+          p={1.5}
+          rounded="sm"
+          bg="var(--panel)"
+          border="1px solid var(--line)"
+        >
+          <Button
+            size="xs"
+            minW="28px"
+            h="28px"
+            p={0}
+            rounded="sm"
+            bg="transparent"
+            color="var(--text)"
+            border="1px solid var(--line)"
+            aria-label={`Previous screenshot for ${project.title}`}
+            onClick={showPrevious}
+          >
+            ‹
+          </Button>
+          <Flex gap={1.5} align="center" px={1}>
+            {project.screenshots.map((screenshot, screenshotIndex) => (
+              <button
+                key={screenshot}
+                type="button"
+                style={{
+                  width: "7px",
+                  height: "7px",
+                  borderRadius: "999px",
+                  border: "0",
+                  padding: 0,
+                  cursor: "pointer",
+                  background:
+                  activeScreenshot === screenshotIndex
+                    ? "var(--accent)"
+                    : "var(--quiet)",
+                }}
+                aria-label={`Show screenshot ${screenshotIndex + 1} for ${project.title}`}
+                aria-current={
+                  activeScreenshot === screenshotIndex ? "true" : undefined
+                }
+                onClick={() => setActiveScreenshot(screenshotIndex)}
+              />
+            ))}
+          </Flex>
+          <Button
+            size="xs"
+            minW="28px"
+            h="28px"
+            p={0}
+            rounded="sm"
+            bg="transparent"
+            color="var(--text)"
+            border="1px solid var(--line)"
+            aria-label={`Next screenshot for ${project.title}`}
+            onClick={showNext}
+          >
+            ›
+          </Button>
+        </Flex>
+      </Box>
+      <VStack align="stretch" gap={5} p={{ base: 5, md: 6 }}>
+        <Box>
+          <Heading as="h3" fontSize={{ base: "24px", md: "28px" }} letterSpacing="-0.04em" mb={3}>
+            {project.title}
+          </Heading>
+          <Text color="var(--muted)" lineHeight="1.7">
+            {project.description}
+          </Text>
+        </Box>
+        <Flex wrap="wrap" gap={2}>
+          {project.technologies.map((technology) => (
+            <Text
+              key={technology}
+              className="hover-chip"
+              px={3}
+              py={1.5}
+              rounded="sm"
+              border="1px solid var(--line)"
+              bg="var(--page)"
+              fontSize="xs"
+              fontWeight="800"
+              color="var(--muted)"
+            >
+              {technology}
+            </Text>
+          ))}
+        </Flex>
+      </VStack>
+    </Box>
+  );
+}
 
 function SystemMap() {
   return (
@@ -205,6 +401,42 @@ function SystemMap() {
 
 export default function Home() {
   useEffect(() => {
+    let audioContext: AudioContext | null = null;
+
+    const playHoverClick = () => {
+      const AudioContextClass =
+        window.AudioContext ??
+        (window as typeof window & {
+          webkitAudioContext?: typeof AudioContext;
+        }).webkitAudioContext;
+
+      if (!AudioContextClass) return;
+      audioContext ??= new AudioContextClass();
+      if (audioContext.state === "suspended") {
+        void audioContext.resume();
+      }
+
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const now = audioContext.currentTime;
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(680, now);
+      oscillator.frequency.exponentialRampToValueAtTime(420, now + 0.035);
+      gain.gain.setValueAtTime(0.018, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.045);
+    };
+
+    const clickTargets = document.querySelectorAll(
+      "main a, main button, [role='button']",
+    );
+    clickTargets.forEach((target) =>
+      target.addEventListener("pointerdown", playHoverClick),
+    );
+
     const savedTheme = window.localStorage.getItem("portfolio-theme");
     if (savedTheme === "light" || savedTheme === "dark") {
       const main = document.querySelector("main");
@@ -217,6 +449,15 @@ export default function Home() {
           : "Switch to dark theme",
       );
     }
+
+    return () => {
+      clickTargets.forEach((target) =>
+        target.removeEventListener("pointerdown", playHoverClick),
+      );
+      if (audioContext && audioContext.state !== "closed") {
+        void audioContext.close();
+      }
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -255,7 +496,14 @@ export default function Home() {
         }}
       />
 
-      <Container position="relative" maxW="1240px" px={{ base: 5, md: 8 }} py={{ base: 5, md: 8 }}>
+      <Container
+        position="relative"
+        w="100%"
+        maxW="1240px"
+        mx="auto"
+        px={{ base: 5, md: 8 }}
+        py={{ base: 5, md: 8 }}
+      >
         <Flex as="nav" justify="space-between" align="center" mb={{ base: 12, md: 16 }}>
           <Flex align="center" gap={3}>
             <Box w="10px" h="10px" rounded="full" bg="var(--accent)" boxShadow="0 0 18px var(--accent)" />
@@ -282,6 +530,15 @@ export default function Home() {
               _hover={{ color: "var(--accent)" }}
             >
               TRACE
+            </Link>
+            <Link
+              href="#projects"
+              fontSize="xs"
+              fontWeight="700"
+              letterSpacing="0.08em"
+              _hover={{ color: "var(--accent)" }}
+            >
+              PROJECTS
             </Link>
             <button
               id="theme-toggle"
@@ -404,7 +661,7 @@ export default function Home() {
           <SystemMap />
         </Grid>
 
-        <Box mb={{ base: 20, md: 28 }}>
+        <Box id="projects" mb={{ base: 20, md: 28 }}>
           <Flex justify="space-between" align="end" mb={8}>
             <Box>
               <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
@@ -418,18 +675,28 @@ export default function Home() {
               From interface to infrastructure
             </Text>
           </Flex>
-          <Grid templateColumns={{ base: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }} gap={3}>
+          <Grid templateColumns={{ base: "1fr", md: "repeat(12, 1fr)" }} gap={3} alignItems="stretch">
             {systems.map((system, index) => (
               <Flex
                 key={system.label}
+                className="hover-card"
                 direction="column"
                 justify="space-between"
-                minH="150px"
+                gridColumn={{
+                  base: "1",
+                  md: `span ${[7, 5, 4, 8, 8, 4][index]}`,
+                }}
+                minH={{ base: "150px", md: index % 3 === 0 ? "190px" : "150px" }}
                 p={5}
                 border="1px solid var(--line)"
-                rounded="sm"
+                rounded={{
+                  base: "sm",
+                  md: index % 2 === 0 ? "0 24px 24px 24px" : "24px 24px 24px 0",
+                }}
                 bg="var(--panel)"
                 position="relative"
+                mt={{ base: 0, md: index === 2 || index === 5 ? 5 : 0 }}
+                overflow="hidden"
                 _hover={{ borderColor: "var(--accent)", transform: "translateY(-2px)" }}
                 transition="all 180ms ease"
               >
@@ -449,11 +716,37 @@ export default function Home() {
           </Grid>
         </Box>
 
+        <Box mb={{ base: 20, md: 28 }}>
+          <Flex justify="space-between" align="end" mb={8}>
+            <Box>
+              <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
+                02 / PROJECTS
+              </Text>
+              <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
+                Selected work
+              </Heading>
+            </Box>
+            <Text display={{ base: "none", md: "block" }} fontSize="sm" color="var(--quiet)">
+              Preview archive
+            </Text>
+          </Flex>
+
+          <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={5}>
+            {projects.map((project, index) => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                index={index}
+              />
+            ))}
+          </Grid>
+        </Box>
+
         <Box id="experience" mb={{ base: 20, md: 28 }}>
           <Flex justify="space-between" align="end" mb={10}>
             <Box>
               <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
-                02 / TRACE
+                03 / TRACE
               </Text>
               <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
                 Career route
@@ -477,6 +770,7 @@ export default function Home() {
               {experience.map((item, index) => (
                 <Grid
                   key={item.company}
+                  className="hover-row"
                   templateColumns={{ base: "16px 1fr", md: "205px 16px 1fr" }}
                   gap={{ base: 4, md: 5 }}
                   py={{ base: 5, md: 7 }}
@@ -497,7 +791,7 @@ export default function Home() {
                       rounded="full"
                       border="2px solid var(--accent)"
                       bg="var(--page)"
-                      boxShadow={index === 0 ? "0 0 16px rgba(215,239,115,.7)" : "none"}
+                      boxShadow={index === 0 ? "0 0 16px var(--accent)" : "none"}
                       flexShrink={0}
                     />
                   </Flex>
@@ -522,6 +816,7 @@ export default function Home() {
                       {item.highlights.map((highlight) => (
                         <Flex
                           key={highlight}
+                          className="hover-chip"
                           align="center"
                           minH="44px"
                           px={3}
@@ -550,7 +845,7 @@ export default function Home() {
         >
           <Box>
             <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
-              03 / BASE
+              04 / BASE
             </Text>
             <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
               Foundation
@@ -561,7 +856,16 @@ export default function Home() {
               ["2000 — 2004", "Universitatea “Transilvania” din Brașov", "Bachelor’s · Mathematics and Computer Science"],
               ["1996 — 2000", "“Regina Maria” High School", "Information Technology"],
             ].map(([period, school, study]) => (
-              <Flex key={school} direction={{ base: "column", sm: "row" }} justify="space-between" gap={3} pb={6} borderBottom="1px solid var(--line)">
+              <Flex
+                key={school}
+                className="hover-row"
+                direction={{ base: "column", sm: "row" }}
+                justify="space-between"
+                gap={3}
+                px={2}
+                pb={6}
+                borderBottom="1px solid var(--line)"
+              >
                 <Box>
                   <Text fontSize="xs" color="var(--quiet)" mb={2}>{period}</Text>
                   <Text fontSize="xl" fontWeight="800">{school}</Text>
@@ -574,6 +878,7 @@ export default function Home() {
 
         <Flex
           as="footer"
+          className="hover-row"
           direction={{ base: "column", sm: "row" }}
           justify="space-between"
           align={{ base: "flex-start", sm: "center" }}
