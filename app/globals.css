@@ -10,8 +10,9 @@
   --muted: #aab6af;
   --quiet: #718078;
   --line: #26332d;
-  --accent: #d7ef73;
+  --accent: #aabd84;
   --accent-ink: #111713;
+  --accent-warm: #c0a45e;
 }
 
 .theme-light {
@@ -23,6 +24,7 @@
   --line: #d3cebe;
   --accent: #668c35;
   --accent-ink: #ffffff;
+  --accent-warm: #987323;
 }
 
 html {

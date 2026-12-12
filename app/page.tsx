@@ -121,6 +121,78 @@ const projects = [
   },
 ];
 
+function HobbyIcon({ type }: { type: "hiking" | "climbing" | "biking" }) {
+  if (type === "hiking") {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 20 9.5 9l3.2 6.2L15 12l5 8H4Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="m9.5 9 1.7 3.2M15 12l-1.2 2.5" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  if (type === "climbing") {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 20V8m0 3 5-4 4 4 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="5" cy="5" r="2" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="19" cy="4" r="1.5" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  if (type === "biking") {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="5" cy="17" r="3" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="19" cy="17" r="3" stroke="currentColor" strokeWidth="1.5" />
+        <path d="m5 17 4-7 4 7h6l-4-7h-3M9 10h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return null;
+}
+
+function NavIcon({ type }: { type: "about" | "career" | "projects" | "foundation" | "outside" }) {
+  const paths = {
+    about: (
+      <>
+        <circle cx="12" cy="8" r="3" />
+        <path d="M5.5 20c.7-4 3-6 6.5-6s5.8 2 6.5 6" />
+      </>
+    ),
+    career: (
+      <>
+        <rect x="4" y="7" width="16" height="12" rx="2" />
+        <path d="M9 7V5h6v2M4 12h16M10 12v2h4v-2" />
+      </>
+    ),
+    projects: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18M8 9v11" />
+      </>
+    ),
+    foundation: (
+      <>
+        <path d="M3 21h18M5 18V9h14v9M8 9V6h8v3M8 13h3v5M13 13h3v5" />
+      </>
+    ),
+    outside: (
+      <>
+        <path d="m3 19 5-8 3 4 4-7 6 11H3Z" />
+        <path d="m8 11 2 2" />
+      </>
+    ),
+  };
+
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[type]}
+    </svg>
+  );
+}
+
 function ProjectCard({
   project,
   index,
@@ -170,6 +242,7 @@ function ProjectCard({
               src={preview.src}
               alt={`${project.title} screenshot ${screenshotIndex + 1}`}
               fill
+              loading={activeScreenshot === screenshotIndex ? "eager" : "lazy"}
               style={{
                 objectFit: "cover",
                 opacity: activeScreenshot === screenshotIndex ? 1 : 0,
@@ -315,7 +388,7 @@ function SystemMap() {
             <path d="M28 0H0V28" fill="none" stroke="#26322e" strokeWidth="0.7" />
           </pattern>
           <filter id="glow">
-            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feGaussianBlur stdDeviation="2" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -328,12 +401,12 @@ function SystemMap() {
         <path d="M130 220V350H250V400H500V310H580" fill="none" stroke="#4c5a54" strokeWidth="2" />
         <path d="M220 130V70H360V220H470V130H580" fill="none" stroke="#4c5a54" strokeWidth="2" />
 
-        <path d="M40 220H130V130H220V220H310" fill="none" stroke="#d7ef73" strokeWidth="3" filter="url(#glow)" />
+        <path d="M40 220H130V130H220V220H310" fill="none" stroke="var(--accent)" strokeWidth="3" filter="url(#glow)" />
         <path d="M310 220V310H400V220H580" fill="none" stroke="#b4a0ff" strokeWidth="3" />
         <path
           d="M40 220H130V130H220V220H310V310H400V220H580"
           fill="none"
-          stroke="#f4ffb4"
+          stroke="var(--accent)"
           strokeWidth="2"
           strokeLinecap="round"
           strokeDasharray="8 18"
@@ -349,13 +422,13 @@ function SystemMap() {
           className="data-flow-secondary"
         />
 
-        <circle r="5" fill="#f4ffb4" filter="url(#glow)">
+        <circle r="5" fill="var(--accent)" filter="url(#glow)">
           <animateMotion dur="4.8s" repeatCount="indefinite" path="M40 220H130V130H220V220H310V310H400V220H580" />
         </circle>
         <circle r="4" fill="#cbbcff">
           <animateMotion dur="6.2s" begin="-2s" repeatCount="indefinite" path="M130 220V350H250V400H500V310H580" />
         </circle>
-        <circle r="3" fill="#d7ef73">
+        <circle r="3" fill="var(--accent)">
           <animateMotion dur="3.8s" begin="-1.1s" repeatCount="indefinite" path="M220 130V70H360V220H470V130H580" />
         </circle>
 
@@ -389,8 +462,8 @@ function SystemMap() {
           [580, 310],
         ].map(([cx, cy]) => (
           <g key={`${cx}-${cy}`}>
-            <circle cx={cx} cy={cy} r="12" fill="#111713" stroke="#d7ef73" strokeWidth="2" />
-            <circle cx={cx} cy={cy} r="3" fill="#d7ef73" />
+            <circle cx={cx} cy={cy} r="12" fill="#111713" stroke="var(--accent)" strokeWidth="2" />
+            <circle cx={cx} cy={cy} r="3" fill="var(--accent)" />
           </g>
         ))}
       </svg>
@@ -400,7 +473,41 @@ function SystemMap() {
 }
 
 export default function Home() {
+  const [activeSection, setActiveSection] = useState("about");
+
   useEffect(() => {
+    const sectionIds = [
+      "map",
+      "projects",
+      "experience",
+      "foundation",
+      "outside",
+    ];
+    const updateActiveSection = () => {
+      const marker = 180;
+      let current = "about";
+      let nearestDistance = Infinity;
+
+      sectionIds.forEach((id) => {
+        const element = document.getElementById(id);
+        if (element) {
+          const top = element.getBoundingClientRect().top;
+          if (top <= marker) {
+            const distance = Math.abs(top - marker);
+            if (distance < nearestDistance) {
+              nearestDistance = distance;
+              current = id === "map" ? "about" : id;
+            }
+          }
+        }
+      });
+
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+
     let audioContext: AudioContext | null = null;
 
     const playHoverClick = () => {
@@ -451,6 +558,7 @@ export default function Home() {
     }
 
     return () => {
+      window.removeEventListener("scroll", updateActiveSection);
       clickTargets.forEach((target) =>
         target.removeEventListener("pointerdown", playHoverClick),
       );
@@ -502,11 +610,29 @@ export default function Home() {
         maxW="1240px"
         mx="auto"
         px={{ base: 5, md: 8 }}
-        py={{ base: 5, md: 8 }}
+        pt={{ base: 24, md: 28 }}
+        pb={{ base: 5, md: 8 }}
       >
-        <Flex as="nav" justify="space-between" align="center" mb={{ base: 12, md: 16 }}>
+        <Flex
+          as="nav"
+          position="fixed"
+          top={{ base: 4, md: 6 }}
+          left="50%"
+          transform="translateX(-50%)"
+          w={{ base: "calc(100% - 40px)", md: "calc(100% - 64px)", xl: "1240px" }}
+          zIndex={100}
+          justify="space-between"
+          align="center"
+          mb={{ base: 12, md: 16 }}
+          py={3}
+          px={{ base: 3, md: 4 }}
+          border="1px solid var(--line)"
+          rounded="sm"
+          bg="color-mix(in srgb, var(--page) 92%, transparent)"
+          backdropFilter="blur(12px)"
+        >
           <Flex align="center" gap={3}>
-            <Box w="10px" h="10px" rounded="full" bg="var(--accent)" boxShadow="0 0 18px var(--accent)" />
+            <Box w="10px" h="10px" rounded="full" bg="var(--accent)" boxShadow="0 0 8px var(--accent)" />
             <Text fontSize="sm" fontWeight="800" letterSpacing="0.12em">
               CATALIN / ANDREI
             </Text>
@@ -514,31 +640,78 @@ export default function Home() {
           <Flex gap={{ base: 3, md: 7 }} align="center">
             <Link
               href="#map"
-              display={{ base: "none", sm: "block" }}
+              display={{ base: "none", sm: "flex" }}
+              alignItems="center"
+              gap={1.5}
               fontSize="xs"
               fontWeight="700"
               letterSpacing="0.08em"
+              color={activeSection === "about" ? "var(--accent)" : "var(--text)"}
+              aria-current={activeSection === "about" ? "location" : undefined}
               _hover={{ color: "var(--accent)" }}
             >
-              SYSTEM
+              <NavIcon type="about" />
+              ABOUT
             </Link>
             <Link
               href="#experience"
+              display="flex"
+              alignItems="center"
+              gap={1.5}
               fontSize="xs"
               fontWeight="700"
               letterSpacing="0.08em"
+              color={activeSection === "experience" ? "var(--accent)" : "var(--text)"}
+              aria-current={activeSection === "experience" ? "location" : undefined}
               _hover={{ color: "var(--accent)" }}
             >
-              TRACE
+              <NavIcon type="career" />
+              CAREER
             </Link>
             <Link
               href="#projects"
+              display="flex"
+              alignItems="center"
+              gap={1.5}
               fontSize="xs"
               fontWeight="700"
               letterSpacing="0.08em"
+              color={activeSection === "projects" ? "var(--accent)" : "var(--text)"}
+              aria-current={activeSection === "projects" ? "location" : undefined}
               _hover={{ color: "var(--accent)" }}
             >
+              <NavIcon type="projects" />
               PROJECTS
+            </Link>
+            <Link
+              href="#foundation"
+              display={{ base: "none", md: "flex" }}
+              alignItems="center"
+              gap={1.5}
+              fontSize="xs"
+              fontWeight="700"
+              letterSpacing="0.08em"
+              color={activeSection === "foundation" ? "var(--accent-warm)" : "var(--text)"}
+              aria-current={activeSection === "foundation" ? "location" : undefined}
+              _hover={{ color: "var(--accent-warm)" }}
+            >
+              <NavIcon type="foundation" />
+              FOUNDATION
+            </Link>
+            <Link
+              href="#outside"
+              display={{ base: "none", md: "flex" }}
+              alignItems="center"
+              gap={1.5}
+              fontSize="xs"
+              fontWeight="700"
+              letterSpacing="0.08em"
+              color={activeSection === "outside" ? "var(--accent-warm)" : "var(--text)"}
+              aria-current={activeSection === "outside" ? "location" : undefined}
+              _hover={{ color: "var(--accent-warm)" }}
+            >
+              <NavIcon type="outside" />
+              OUTSIDE
             </Link>
             <button
               id="theme-toggle"
@@ -622,22 +795,6 @@ export default function Home() {
               architecture, distributed services, and reliable delivery.
             </Text>
             <Flex wrap="wrap" gap={3}>
-              <Link
-                href="mailto:andrei.catalin@outlook.com"
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                h="44px"
-                px={5}
-                rounded="sm"
-                bg="var(--text)"
-                color="var(--page)"
-                fontSize="sm"
-                fontWeight="800"
-                _hover={{ bg: "var(--accent)" }}
-              >
-                Start a conversation
-              </Link>
               <Link
                 href="https://www.linkedin.com/in/catalin-andrei-57936032/"
                 target="_blank"
@@ -745,7 +902,7 @@ export default function Home() {
         <Box id="experience" mb={{ base: 20, md: 28 }}>
           <Flex justify="space-between" align="end" mb={10}>
             <Box>
-              <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
+              <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>
                 03 / TRACE
               </Text>
               <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
@@ -777,7 +934,7 @@ export default function Home() {
                   borderTop="1px solid var(--line)"
                 >
                   <Box display={{ base: "none", md: "block" }} pt={1}>
-                    <Text fontSize="sm" fontWeight="800" color="var(--accent)">
+                    <Text fontSize="sm" fontWeight="800" color="var(--accent-warm)">
                       {item.period}
                     </Text>
                     <Text fontSize="xs" color="var(--quiet)" mt={1}>
@@ -789,9 +946,9 @@ export default function Home() {
                       w="15px"
                       h="15px"
                       rounded="full"
-                      border="2px solid var(--accent)"
+                      border="2px solid var(--accent-warm)"
                       bg="var(--page)"
-                      boxShadow={index === 0 ? "0 0 16px var(--accent)" : "none"}
+                      boxShadow={index === 0 ? "0 0 8px var(--accent-warm)" : "none"}
                       flexShrink={0}
                     />
                   </Flex>
@@ -805,7 +962,7 @@ export default function Home() {
                           {item.role}
                         </Text>
                       </Box>
-                      <Text display={{ base: "block", md: "none" }} fontSize="xs" color="var(--accent)">
+                      <Text display={{ base: "block", md: "none" }} fontSize="xs" color="var(--accent-warm)">
                         {item.shortPeriod} · {item.location}
                       </Text>
                     </Flex>
@@ -839,12 +996,13 @@ export default function Home() {
         </Box>
 
         <Grid
+          id="foundation"
           templateColumns={{ base: "1fr", md: "0.35fr 0.65fr" }}
           gap={{ base: 8, md: 16 }}
           pb={{ base: 16, md: 20 }}
         >
           <Box>
-            <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
+            <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>
               04 / BASE
             </Text>
             <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
@@ -876,6 +1034,54 @@ export default function Home() {
           </VStack>
         </Grid>
 
+        <Grid
+          id="outside"
+          templateColumns={{ base: "1fr", md: "0.35fr 0.65fr" }}
+          gap={{ base: 8, md: 16 }}
+          pb={{ base: 16, md: 20 }}
+        >
+          <Box>
+            <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>
+              05 / OUTSIDE
+            </Text>
+            <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
+              Off the grid
+            </Heading>
+          </Box>
+          <Box>
+            <Text maxW="760px" color="var(--muted)" lineHeight="1.75" mb={5}>
+              Creating experiences in the mountains, where movement, planning,
+              and connection turn a route into a memorable journey.
+            </Text>
+            <Grid templateColumns={{ base: "1fr", sm: "repeat(2, 1fr)" }} gap={3}>
+              {[
+                { label: "Hiking", type: "hiking" as const },
+                { label: "Climbing", type: "climbing" as const },
+                { label: "Mountain biking", type: "biking" as const },
+              ].map((hobby) => (
+                <Flex
+                  key={hobby.label}
+                  className="hover-chip"
+                  align="center"
+                  minH="56px"
+                  px={4}
+                  gap={3}
+                  border="1px solid var(--line)"
+                  rounded="sm"
+                  bg="var(--panel)"
+                >
+                  <Box color="var(--accent-warm)" flexShrink={0}>
+                    <HobbyIcon type={hobby.type} />
+                  </Box>
+                  <Text fontSize="sm" fontWeight="800" color="var(--text)">
+                    {hobby.label}
+                  </Text>
+                </Flex>
+              ))}
+            </Grid>
+          </Box>
+        </Grid>
+
         <Flex
           as="footer"
           className="hover-row"
@@ -888,16 +1094,8 @@ export default function Home() {
         >
           <Box>
             <Text fontSize="xs" color="var(--quiet)" mb={1}>STATUS</Text>
-            <Text fontWeight="800" color="var(--accent)">Open to backend engineering</Text>
+            <Text fontWeight="800" color="var(--accent)">Open to full stack roles · Backend focus</Text>
           </Box>
-          <Link
-            href="mailto:andrei.catalin@outlook.com"
-            fontSize="sm"
-            fontWeight="800"
-            _hover={{ color: "var(--accent)" }}
-          >
-            andrei.catalin@outlook.com ↗
-          </Link>
         </Flex>
       </Container>
     </Box>
