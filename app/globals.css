@@ -1,13 +1,28 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0d1310;
+  --foreground: #edf1ed;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.theme-dark {
+  --page: #0d1310;
+  --panel: #111713;
+  --text: #edf1ed;
+  --muted: #aab6af;
+  --quiet: #718078;
+  --line: #26332d;
+  --accent: #d7ef73;
+  --accent-ink: #111713;
+}
+
+.theme-light {
+  --page: #ffffff;
+  --panel: #ffffff;
+  --text: #17211e;
+  --muted: #526159;
+  --quiet: #718078;
+  --line: #d3cebe;
+  --accent: #668c35;
+  --accent-ink: #ffffff;
 }
 
 html {
@@ -26,7 +41,7 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -42,8 +57,87 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle .theme-moon {
+  display: none;
+}
+
+.theme-light .theme-toggle .theme-sun {
+  display: none;
+}
+
+.theme-light .theme-toggle .theme-moon {
+  display: inline-flex;
+}
+
+.data-flow-primary {
+  animation: flow-primary 1.2s linear infinite;
+}
+
+.data-flow-secondary {
+  animation: flow-secondary 1.8s linear infinite;
+}
+
+.diagram-label {
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--page);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+@keyframes flow-primary {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@keyframes flow-secondary {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #111713;
+  }
+
+  nav,
+  button {
+    display: none !important;
+  }
+
+  main {
+    background: #fff !important;
   }
 }
