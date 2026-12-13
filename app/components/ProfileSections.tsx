@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { Badge, Box, Button, Flex, Grid, Heading, Link, Text, VStack } from "@chakra-ui/react";
+import { Badge, Box, Flex, Grid, Heading, Link, Text, VStack } from "@chakra-ui/react";
 import { experience, systems } from "../data/portfolio";
 import { HobbyIcon } from "./Icons";
+import { MermaidArchitecture } from "./MermaidArchitecture";
 import { SystemMap } from "./SystemMap";
 
 export function AboutSection() {
@@ -134,57 +133,12 @@ function CareerProject({
 }: {
   project: (typeof experience)[number]["projects"][number];
 }) {
-  const [activeScreenshot, setActiveScreenshot] = useState(0);
-  const showPrevious = () => setActiveScreenshot((current) => current === 0 ? project.screenshots.length - 1 : current - 1);
-  const showNext = () => setActiveScreenshot((current) => (current + 1) % project.screenshots.length);
-
   return (
     <Box border="1px solid var(--line)" rounded="sm" bg="var(--page)" overflow="hidden">
-      <Box position="relative" aspectRatio="16 / 9" bg="var(--panel)" overflow="hidden">
-        {project.screenshots.map((screenshot, screenshotIndex) =>
-          [screenshot, screenshot.replace(".svg", "-light.svg")].map((preview, previewIndex) => (
-            <Image
-              key={`${preview}-${previewIndex}`}
-              className={previewIndex === 0 ? "project-dark-preview" : "project-light-preview"}
-              src={preview}
-              alt={`${project.title} preview ${screenshotIndex + 1}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 760px"
-              loading={activeScreenshot === screenshotIndex ? "eager" : "lazy"}
-              style={{
-                objectFit: "cover",
-                opacity: activeScreenshot === screenshotIndex ? 1 : 0,
-                transition: "opacity 220ms ease",
-              }}
-            />
-          )),
-        )}
-        <Flex
-          position="absolute"
-          right={3}
-          bottom={3}
-          align="center"
-          gap={1.5}
-          p={1}
-          rounded="sm"
-          bg="var(--panel)"
-          border="1px solid var(--line)"
-        >
-          <Button size="xs" minW="26px" h="26px" p={0} rounded="sm" bg="transparent" border="1px solid var(--line)" aria-label={`Previous screenshot for ${project.title}`} onClick={showPrevious}>‹</Button>
-          <Flex gap={1.5} px={1}>
-            {project.screenshots.map((screenshot, screenshotIndex) => (
-              <button
-                key={screenshot}
-                type="button"
-                style={{ width: "7px", height: "7px", borderRadius: "999px", border: 0, padding: 0, cursor: "pointer", background: activeScreenshot === screenshotIndex ? "var(--accent)" : "var(--quiet)" }}
-                aria-label={`Show screenshot ${screenshotIndex + 1} for ${project.title}`}
-                onClick={() => setActiveScreenshot(screenshotIndex)}
-              />
-            ))}
-          </Flex>
-          <Button size="xs" minW="26px" h="26px" p={0} rounded="sm" bg="transparent" border="1px solid var(--line)" aria-label={`Next screenshot for ${project.title}`} onClick={showNext}>›</Button>
-        </Flex>
-      </Box>
+      <MermaidArchitecture
+        diagram={project.architecture}
+        title={`${project.title} / SYSTEM ARCHITECTURE`}
+      />
       <VStack align="stretch" gap={3} p={4}>
         <Heading as="h4" fontSize="18px" letterSpacing="-0.025em">{project.title}</Heading>
         <Text fontSize="sm" color="var(--muted)" lineHeight="1.65">{project.description}</Text>
@@ -194,9 +148,11 @@ function CareerProject({
               <Text key={technology} px={2} py={1} border="1px solid var(--line)" rounded="sm" fontSize="xs" color="var(--quiet)">{technology}</Text>
             ))}
           </Flex>
-          <Link href={project.repoUrl} target="_blank" rel="noreferrer" display="inline-flex" alignItems="center" gap={1.5} px={3} py={1.5} border="1px solid var(--line)" rounded="sm" fontSize="xs" fontWeight="800" color="var(--muted)" _hover={{ borderColor: "var(--accent)", color: "var(--accent)" }}>
-            GitHub ↗
-          </Link>
+          {"repoUrl" in project && (
+            <Link href={project.repoUrl} target="_blank" rel="noreferrer" display="inline-flex" alignItems="center" gap={1.5} px={3} py={1.5} border="1px solid var(--line)" rounded="sm" fontSize="xs" fontWeight="800" color="var(--muted)" _hover={{ borderColor: "var(--accent)", color: "var(--accent)" }}>
+              GitHub ↗
+            </Link>
+          )}
         </Flex>
       </VStack>
     </Box>
@@ -245,15 +201,17 @@ export function CareerSection() {
                     </Flex>
                   ))}
                 </Grid>
-                <Box as="details" mt={4}>
-                  <Box as="summary" listStyle="none" display="flex" alignItems="center" justifyContent="space-between" w="fit-content" minH="38px" px={3} gap={4} cursor="pointer" fontSize="xs" fontWeight="800" letterSpacing="0.06em" color="var(--accent-warm)" border="1px solid var(--accent-warm)" rounded="sm" bg="color-mix(in srgb, var(--accent-warm) 7%, var(--panel))" _marker={{ display: "none" }}>
-                    <Text as="span">PROJECTS <Text as="span" color="var(--muted)">/ {item.projects.length}</Text></Text>
-                    <Text as="span" className="career-project-chevron" aria-hidden="true" color="var(--accent-warm)" fontSize="16px" lineHeight="1">+</Text>
+                {item.projects.length > 0 && (
+                  <Box as="details" mt={4}>
+                    <Box as="summary" listStyle="none" display="flex" alignItems="center" justifyContent="space-between" w="fit-content" minH="38px" px={3} gap={4} cursor="pointer" fontSize="xs" fontWeight="800" letterSpacing="0.06em" color="var(--accent-warm)" border="1px solid var(--accent-warm)" rounded="sm" bg="color-mix(in srgb, var(--accent-warm) 7%, var(--panel))" _marker={{ display: "none" }}>
+                      <Text as="span">PROJECTS <Text as="span" color="var(--muted)">/ {item.projects.length}</Text></Text>
+                      <Text as="span" className="career-project-chevron" aria-hidden="true" color="var(--accent-warm)" fontSize="16px" lineHeight="1">+</Text>
+                    </Box>
+                    <VStack align="stretch" gap={3} p={4} pt={4} borderTop="1px solid var(--line)">
+                      {item.projects.map((project) => <CareerProject key={project.title} project={project} />)}
+                    </VStack>
                   </Box>
-                  <VStack align="stretch" gap={3} p={4} pt={1} borderTop="1px solid var(--line)">
-                    {item.projects.map((project) => <CareerProject key={project.title} project={project} />)}
-                  </VStack>
-                </Box>
+                )}
               </Box>
             </Grid>
           ))}
