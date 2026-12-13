@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <rect width="960" height="600" fill="#0d1310"/>
+  <rect x="28" y="28" width="904" height="544" rx="8" fill="#111713" stroke="#26332d"/>
+  <rect x="28" y="28" width="904" height="72" rx="8" fill="#151d18"/>
+  <circle cx="58" cy="64" r="16" fill="#d7ef73"/>
+  <path d="M52 64h12M58 58v12" stroke="#111713" stroke-width="3"/>
+  <text x="84" y="71" fill="#edf1ed" font-family="Georgia, serif" font-size="28" font-weight="700">Book Nook</text>
+  <rect x="390" y="49" width="300" height="34" rx="17" fill="#0d1310" stroke="#26332d"/>
+  <circle cx="410" cy="66" r="7" fill="none" stroke="#718078" stroke-width="2"/>
+  <path d="m415 71 7 7" stroke="#718078" stroke-width="2"/>
+  <text x="438" y="71" fill="#718078" font-family="Arial, sans-serif" font-size="14">Search for a title or author</text>
+  <rect x="812" y="48" width="92" height="36" rx="5" fill="#d7ef73"/>
+  <text x="834" y="71" fill="#111713" font-family="Arial, sans-serif" font-size="14" font-weight="800">Sell a book</text>
+  <text x="54" y="148" fill="#edf1ed" font-family="Georgia, serif" font-size="34" font-weight="700">Discover your next read</text>
+  <text x="54" y="176" fill="#aab6af" font-family="Arial, sans-serif" font-size="15">Thoughtfully curated pre-loved books, ready for a new shelf.</text>
+  <g font-family="Arial, sans-serif" font-size="12" font-weight="700">
+    <rect x="54" y="196" width="86" height="30" rx="15" fill="#d7ef73"/>
+    <text x="77" y="216" fill="#111713">All books</text>
+    <rect x="150" y="196" width="88" height="30" rx="15" fill="#151d18" stroke="#26332d"/>
+    <text x="173" y="216" fill="#aab6af">Fiction</text>
+    <rect x="248" y="196" width="98" height="30" rx="15" fill="#151d18" stroke="#26332d"/>
+    <text x="270" y="216" fill="#aab6af">Non-fiction</text>
+  </g>
+  <g>
+    <rect x="54" y="250" width="260" height="296" rx="7" fill="#151d18" stroke="#26332d"/>
+    <rect x="78" y="274" width="212" height="180" rx="5" fill="#26332d"/>
+    <rect x="118" y="300" width="132" height="154" rx="3" fill="#d5b779"/>
+    <rect x="118" y="300" width="132" height="26" fill="#9f7b45"/>
+    <text x="140" y="318" fill="#111713" font-family="Georgia, serif" font-size="12" font-weight="700">THE NIGHTINGALE</text>
+    <rect x="78" y="470" width="150" height="12" rx="6" fill="#edf1ed" opacity=".9"/>
+    <rect x="78" y="492" width="104" height="10" rx="5" fill="#718078"/>
+    <text x="78" y="526" fill="#d7ef73" font-family="Arial, sans-serif" font-size="16" font-weight="800">$14.00</text>
+    <rect x="54" y="250" width="260" height="296" rx="7" fill="none" stroke="#26332d"/>
+  </g>
+  <g>
+    <rect x="350" y="250" width="260" height="296" rx="7" fill="#151d18" stroke="#26332d"/>
+    <rect x="374" y="274" width="212" height="180" rx="5" fill="#26332d"/>
+    <rect x="414" y="300" width="132" height="154" rx="3" fill="#b9c7a2"/>
+    <rect x="414" y="300" width="132" height="26" fill="#687c57"/>
+    <text x="432" y="318" fill="#edf1ed" font-family="Georgia, serif" font-size="12" font-weight="700">ATLAS OF THE SKY</text>
+    <rect x="374" y="470" width="170" height="12" rx="6" fill="#edf1ed" opacity=".9"/>
+    <rect x="374" y="492" width="118" height="10" rx="5" fill="#718078"/>
+    <text x="374" y="526" fill="#d7ef73" font-family="Arial, sans-serif" font-size="16" font-weight="800">$22.50</text>
+  </g>
+  <g>
+    <rect x="646" y="250" width="260" height="296" rx="7" fill="#151d18" stroke="#26332d"/>
+    <rect x="670" y="274" width="212" height="180" rx="5" fill="#26332d"/>
+    <rect x="710" y="300" width="132" height="154" rx="3" fill="#a8b9ba"/>
+    <rect x="710" y="300" width="132" height="26" fill="#5e7375"/>
+    <text x="730" y="318" fill="#edf1ed" font-family="Georgia, serif" font-size="12" font-weight="700">THE QUIET OCEAN</text>
+    <rect x="670" y="470" width="160" height="12" rx="6" fill="#edf1ed" opacity=".9"/>
+    <rect x="670" y="492" width="96" height="10" rx="5" fill="#718078"/>
+    <text x="670" y="526" fill="#d7ef73" font-family="Arial, sans-serif" font-size="16" font-weight="800">$18.00</text>
+  </g>
+</svg>

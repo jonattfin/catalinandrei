@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <rect width="960" height="600" fill="#0d1310"/>
+  <rect x="28" y="28" width="904" height="544" rx="8" fill="#111713" stroke="#26332d"/>
+  <rect x="28" y="28" width="904" height="72" rx="8" fill="#151d18"/>
+  <circle cx="58" cy="64" r="16" fill="#d7ef73"/>
+  <text x="84" y="71" fill="#edf1ed" font-family="Georgia, serif" font-size="28" font-weight="700">Book Nook</text>
+  <rect x="790" y="48" width="114" height="36" rx="5" fill="#d7ef73"/>
+  <text x="817" y="71" fill="#111713" font-family="Arial, sans-serif" font-size="14" font-weight="800">Cart (2)</text>
+  <rect x="54" y="128" width="188" height="414" rx="7" fill="#151d18" stroke="#26332d"/>
+  <text x="78" y="158" fill="#edf1ed" font-family="Arial, sans-serif" font-size="16" font-weight="800">Browse</text>
+  <text x="78" y="194" fill="#aab6af" font-family="Arial, sans-serif" font-size="13">Fiction</text>
+  <text x="78" y="228" fill="#aab6af" font-family="Arial, sans-serif" font-size="13">Mystery</text>
+  <text x="78" y="262" fill="#aab6af" font-family="Arial, sans-serif" font-size="13">Romance</text>
+  <text x="78" y="296" fill="#aab6af" font-family="Arial, sans-serif" font-size="13">Science</text>
+  <text x="78" y="330" fill="#aab6af" font-family="Arial, sans-serif" font-size="13">Biography</text>
+  <rect x="268" y="128" width="638" height="414" rx="7" fill="#151d18" stroke="#26332d"/>
+  <text x="294" y="166" fill="#edf1ed" font-family="Georgia, serif" font-size="26" font-weight="700">Your reading list</text>
+  <text x="294" y="194" fill="#718078" font-family="Arial, sans-serif" font-size="14">3 saved books</text>
+  <g>
+    <rect x="294" y="220" width="586" height="88" rx="6" fill="#111713" stroke="#26332d"/>
+    <rect x="312" y="238" width="54" height="52" rx="3" fill="#d5b779"/>
+    <text x="388" y="256" fill="#edf1ed" font-family="Arial, sans-serif" font-size="15" font-weight="800">The Nightingale</text>
+    <text x="388" y="278" fill="#718078" font-family="Arial, sans-serif" font-size="13">Kristin Hannah</text>
+    <text x="798" y="268" fill="#d7ef73" font-family="Arial, sans-serif" font-size="16" font-weight="800">$14.00</text>
+  </g>
+  <g>
+    <rect x="294" y="322" width="586" height="88" rx="6" fill="#111713" stroke="#26332d"/>
+    <rect x="312" y="340" width="54" height="52" rx="3" fill="#b9c7a2"/>
+    <text x="388" y="358" fill="#edf1ed" font-family="Arial, sans-serif" font-size="15" font-weight="800">Atlas of the Sky</text>
+    <text x="388" y="380" fill="#718078" font-family="Arial, sans-serif" font-size="13">Mara Ellison</text>
+    <text x="798" y="370" fill="#d7ef73" font-family="Arial, sans-serif" font-size="16" font-weight="800">$22.50</text>
+  </g>
+  <g>
+    <rect x="294" y="424" width="586" height="88" rx="6" fill="#111713" stroke="#26332d"/>
+    <rect x="312" y="442" width="54" height="52" rx="3" fill="#a8b9ba"/>
+    <text x="388" y="460" fill="#edf1ed" font-family="Arial, sans-serif" font-size="15" font-weight="800">The Quiet Ocean</text>
+    <text x="388" y="482" fill="#718078" font-family="Arial, sans-serif" font-size="13">June Rivera</text>
+    <text x="798" y="472" fill="#d7ef73" font-family="Arial, sans-serif" font-size="16" font-weight="800">$18.00</text>
+  </g>
+</svg>
