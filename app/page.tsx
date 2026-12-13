@@ -17,6 +17,47 @@ import {
 
 const experience = [
   {
+    company: "Independent",
+    role: "Independent Software Engineer",
+    period: "2026",
+    shortPeriod: "JUN — NOW",
+    location: "Remote",
+    description:
+      "Working independently to validate small product ideas. I own the architecture and product ideas; AI is my primary implementation accelerator.",
+    highlights: [
+      "Architecture and product direction",
+      "Rapid product experimentation",
+      "AI-assisted implementation",
+      "Problem discovery and validation",
+    ],
+    projects: [
+      {
+        title: "Book Nook",
+        description:
+          "A focused marketplace prototype for discovering and trading second-hand books.",
+        technologies: ["Next.js", "C#", "PostgreSQL"],
+        screenshots: [
+          "/book-nook.svg",
+          "/book-nook-alt.svg",
+          "/project-placeholder-1.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/booknook",
+      },
+      {
+        title: "Small ideas lab",
+        description:
+          "A collection of lightweight experiments used to test product concepts and technical approaches.",
+        technologies: ["React", "TypeScript", "AI tools"],
+        screenshots: [
+          "/project-placeholder-1.svg",
+          "/project-placeholder-1-alt.svg",
+          "/project-placeholder-2.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/pentafocus",
+      },
+    ],
+  },
+  {
     company: "rinf.tech",
     role: "Full Stack Engineer",
     period: "2026",
@@ -28,6 +69,20 @@ const experience = [
       "Frontend and backend performance diagnostics",
       "JavaScript, TypeScript, and .NET bottlenecks",
       "Fast-paced Kanban delivery",
+    ],
+    projects: [
+      {
+        title: "Application performance work",
+        description:
+          "Diagnosed slow paths across client and server code and delivered targeted performance improvements.",
+        technologies: ["JavaScript", "TypeScript", ".NET"],
+        screenshots: [
+          "/project-placeholder-2.svg",
+          "/project-placeholder-2-alt.svg",
+          "/project-placeholder-1.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/catalinandrei",
+      },
     ],
   },
   {
@@ -42,6 +97,32 @@ const experience = [
       "React and Next.js application interfaces",
       "React Query, Drizzle ORM, and PostgreSQL",
       "Reusable components designed in Storybook",
+    ],
+    projects: [
+      {
+        title: "Trading product interface",
+        description:
+          "Built and refined responsive React interfaces for market data and workflow-driven product screens.",
+        technologies: ["React", "Next.js", "React Query"],
+        screenshots: [
+          "/project-placeholder-1.svg",
+          "/project-placeholder-1-alt.svg",
+          "/project-placeholder-2.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/marketwizard-v3",
+      },
+      {
+        title: "Reusable component system",
+        description:
+          "Created Storybook-backed components and shared patterns for consistent product delivery.",
+        technologies: ["Storybook", "TypeScript", "Drizzle"],
+        screenshots: [
+          "/project-placeholder-2.svg",
+          "/project-placeholder-2-alt.svg",
+          "/project-placeholder-1.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/marketwizard",
+      },
     ],
   },
   {
@@ -58,6 +139,32 @@ const experience = [
       "Jest testing, Kafka, .NET Core, and PostgreSQL",
       "AWS, CircleCI, and ArgoCD delivery",
     ],
+    projects: [
+      {
+        title: "Autonomous frontend platform",
+        description:
+          "Designed micro-frontend experiences and connected them to distributed application services.",
+        technologies: ["React", "Next.js", "Apollo GraphQL"],
+        screenshots: [
+          "/project-placeholder-1-alt.svg",
+          "/project-placeholder-2.svg",
+          "/project-placeholder-2-alt.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/ecosia",
+      },
+      {
+        title: "Event-driven integration",
+        description:
+          "Worked across event-based services and operational delivery pipelines.",
+        technologies: ["Kafka", ".NET Core", "PostgreSQL"],
+        screenshots: [
+          "/project-placeholder-2.svg",
+          "/project-placeholder-1.svg",
+          "/project-placeholder-1-alt.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/ecosia-api",
+      },
+    ],
   },
   {
     company: "Steelcase",
@@ -71,6 +178,20 @@ const experience = [
       ".NET Core microservices on Microsoft Azure",
       "Docker and Kubernetes environments",
       "Serilog, Datadog, and Azure DevOps",
+    ],
+    projects: [
+      {
+        title: "Cloud application operations",
+        description:
+          "Maintained cloud-hosted applications and microservices with a focus on reliability and observability.",
+        technologies: ["Azure", ".NET Core", "Kubernetes"],
+        screenshots: [
+          "/project-placeholder-2-alt.svg",
+          "/project-placeholder-1.svg",
+          "/project-placeholder-2.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/spot-that-fire-v3",
+      },
     ],
   },
   {
@@ -86,6 +207,32 @@ const experience = [
       "Express.js and Node.js",
       "Jest, Jasmine, Chai, and snapshot testing",
     ],
+    projects: [
+      {
+        title: "Enterprise full-stack applications",
+        description:
+          "Built user-facing React applications backed by Node.js services and reusable frontend architecture.",
+        technologies: ["React", "Redux", "Node.js"],
+        screenshots: [
+          "/project-placeholder-1.svg",
+          "/project-placeholder-2.svg",
+          "/project-placeholder-1-alt.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/cleanair-web-react",
+      },
+      {
+        title: "Frontend testing foundation",
+        description:
+          "Established unit and snapshot testing patterns for maintainable JavaScript applications.",
+        technologies: ["Jest", "Jasmine", "Webpack"],
+        screenshots: [
+          "/project-placeholder-2-alt.svg",
+          "/project-placeholder-1-alt.svg",
+          "/project-placeholder-1.svg",
+        ],
+        repoUrl: "https://github.com/jonattfin/cleanair-api",
+      },
+    ],
   },
 ];
 
@@ -98,28 +245,158 @@ const systems = [
   { label: "Cloud", value: "Azure / AWS" },
 ];
 
-const projects = [
-  {
-    title: "Book Nook",
-    description:
-      "A second-hand book marketplace for discovering, listing, and buying books through a focused shopping experience.",
-    screenshots: [
-      "/project-placeholder-2.svg",
-      "/project-placeholder-2-alt.svg",
-    ],
-    technologies: ["Next.js", "C#", "Aspire.NET", "GraphQL", "PostgreSQL"],
-  },
-  {
-    title: "Placeholder project two",
-    description:
-      "A scalable application concept connecting polished frontend experiences to distributed services and operational data.",
-    screenshots: [
-      "/project-placeholder-2.svg",
-      "/project-placeholder-2-alt.svg",
-    ],
-    technologies: [".NET", "PostgreSQL", "Docker"],
-  },
-];
+function CareerProject({
+  project,
+}: {
+  project: (typeof experience)[number]["projects"][number];
+}) {
+  const [activeScreenshot, setActiveScreenshot] = useState(0);
+
+  const showPrevious = () =>
+    setActiveScreenshot((current) =>
+      current === 0 ? project.screenshots.length - 1 : current - 1,
+    );
+
+  const showNext = () =>
+    setActiveScreenshot((current) =>
+      (current + 1) % project.screenshots.length,
+    );
+
+  return (
+    <Box
+      border="1px solid var(--line)"
+      rounded="sm"
+      bg="var(--page)"
+      overflow="hidden"
+    >
+      <Box position="relative" aspectRatio="16 / 9" bg="var(--panel)" overflow="hidden">
+        {project.screenshots.map((screenshot, screenshotIndex) => (
+          [screenshot, screenshot.replace(".svg", "-light.svg")].map(
+            (preview, previewIndex) => (
+              <Image
+                key={`${preview}-${previewIndex}`}
+                className={previewIndex === 0 ? "project-dark-preview" : "project-light-preview"}
+                src={preview}
+                alt={`${project.title} preview ${screenshotIndex + 1}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 760px"
+                loading={activeScreenshot === screenshotIndex ? "eager" : "lazy"}
+                style={{
+                  objectFit: "cover",
+                  opacity: activeScreenshot === screenshotIndex ? 1 : 0,
+                  transition: "opacity 220ms ease",
+                }}
+              />
+            ),
+          )
+        ))}
+        <Flex
+          position="absolute"
+          right={3}
+          bottom={3}
+          align="center"
+          gap={1.5}
+          p={1}
+          rounded="sm"
+          bg="var(--panel)"
+          border="1px solid var(--line)"
+        >
+          <Button
+            size="xs"
+            minW="26px"
+            h="26px"
+            p={0}
+            rounded="sm"
+            bg="transparent"
+            border="1px solid var(--line)"
+            aria-label={`Previous screenshot for ${project.title}`}
+            onClick={showPrevious}
+          >
+            ‹
+          </Button>
+          <Flex gap={1.5} px={1}>
+            {project.screenshots.map((screenshot, screenshotIndex) => (
+              <button
+                key={screenshot}
+                type="button"
+                style={{
+                  width: "7px",
+                  height: "7px",
+                  borderRadius: "999px",
+                  border: 0,
+                  padding: 0,
+                  cursor: "pointer",
+                  background:
+                    activeScreenshot === screenshotIndex
+                      ? "var(--accent)"
+                      : "var(--quiet)",
+                }}
+                aria-label={`Show screenshot ${screenshotIndex + 1} for ${project.title}`}
+                onClick={() => setActiveScreenshot(screenshotIndex)}
+              />
+            ))}
+          </Flex>
+          <Button
+            size="xs"
+            minW="26px"
+            h="26px"
+            p={0}
+            rounded="sm"
+            bg="transparent"
+            border="1px solid var(--line)"
+            aria-label={`Next screenshot for ${project.title}`}
+            onClick={showNext}
+          >
+            ›
+          </Button>
+        </Flex>
+      </Box>
+      <VStack align="stretch" gap={3} p={4}>
+        <Heading as="h4" fontSize="18px" letterSpacing="-0.025em">
+          {project.title}
+        </Heading>
+        <Text fontSize="sm" color="var(--muted)" lineHeight="1.65">
+          {project.description}
+        </Text>
+        <Flex wrap="wrap" justify="space-between" align="center" gap={3}>
+          <Flex wrap="wrap" gap={2}>
+            {project.technologies.map((technology) => (
+              <Text
+                key={technology}
+                px={2}
+                py={1}
+                border="1px solid var(--line)"
+                rounded="sm"
+                fontSize="xs"
+                color="var(--quiet)"
+              >
+                {technology}
+              </Text>
+            ))}
+          </Flex>
+          <Link
+            href={project.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            display="inline-flex"
+            alignItems="center"
+            gap={1.5}
+            px={3}
+            py={1.5}
+            border="1px solid var(--line)"
+            rounded="sm"
+            fontSize="xs"
+            fontWeight="800"
+            color="var(--muted)"
+            _hover={{ borderColor: "var(--accent)", color: "var(--accent)" }}
+          >
+            GitHub ↗
+          </Link>
+        </Flex>
+      </VStack>
+    </Box>
+  );
+}
 
 function HobbyIcon({ type }: { type: "hiking" | "climbing" | "biking" }) {
   if (type === "hiking") {
@@ -190,173 +467,6 @@ function NavIcon({ type }: { type: "about" | "career" | "projects" | "foundation
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {paths[type]}
     </svg>
-  );
-}
-
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: (typeof projects)[number];
-  index: number;
-}) {
-  const [activeScreenshot, setActiveScreenshot] = useState(0);
-
-  const showPrevious = () => {
-    setActiveScreenshot((current) =>
-      current === 0 ? project.screenshots.length - 1 : current - 1,
-    );
-  };
-
-  const showNext = () => {
-    setActiveScreenshot((current) =>
-      (current + 1) % project.screenshots.length,
-    );
-  };
-
-  return (
-    <Box
-      className="hover-card"
-      border="1px solid var(--line)"
-      rounded="sm"
-      bg="var(--panel)"
-      overflow="hidden"
-      transition="all 180ms ease"
-      _hover={{ borderColor: "var(--accent)", transform: "translateY(-3px)" }}
-    >
-      <Box position="relative" aspectRatio="16 / 10" bg="var(--page)" overflow="hidden">
-        {project.screenshots.map((screenshot, screenshotIndex) => (
-          [screenshot, screenshot.replace(".svg", "-light.svg")].map(
-            (preview, previewIndex) => (
-              <Image
-                key={`${preview}-${previewIndex}`}
-                className={previewIndex === 0 ? "project-dark-preview" : "project-light-preview"}
-                src={preview}
-                alt={`${project.title} screenshot ${screenshotIndex + 1}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 800px"
-                loading={activeScreenshot === screenshotIndex ? "eager" : "lazy"}
-                style={{
-                  objectFit: "cover",
-                  opacity: activeScreenshot === screenshotIndex ? 1 : 0,
-                  transition: "opacity 220ms ease",
-                }}
-              />
-            ),
-          )
-        ))}
-        <Box
-          position="absolute"
-          top={4}
-          left={4}
-          px={2}
-          py={1}
-          rounded="sm"
-          bg="var(--panel)"
-          border="1px solid var(--line)"
-          fontSize="3xs"
-          fontWeight="800"
-          letterSpacing="0.12em"
-          color="var(--accent)"
-        >
-          PROJECT_{String(index + 1).padStart(2, "0")}
-        </Box>
-
-        <Flex
-          position="absolute"
-          right={4}
-          bottom={4}
-          align="center"
-          gap={2}
-          p={1.5}
-          rounded="sm"
-          bg="var(--panel)"
-          border="1px solid var(--line)"
-        >
-          <Button
-            size="xs"
-            minW="28px"
-            h="28px"
-            p={0}
-            rounded="sm"
-            bg="transparent"
-            color="var(--text)"
-            border="1px solid var(--line)"
-            aria-label={`Previous screenshot for ${project.title}`}
-            onClick={showPrevious}
-          >
-            ‹
-          </Button>
-          <Flex gap={1.5} align="center" px={1}>
-            {project.screenshots.map((screenshot, screenshotIndex) => (
-              <button
-                key={screenshot}
-                type="button"
-                style={{
-                  width: "7px",
-                  height: "7px",
-                  borderRadius: "999px",
-                  border: "0",
-                  padding: 0,
-                  cursor: "pointer",
-                  background:
-                  activeScreenshot === screenshotIndex
-                    ? "var(--accent)"
-                    : "var(--quiet)",
-                }}
-                aria-label={`Show screenshot ${screenshotIndex + 1} for ${project.title}`}
-                aria-current={
-                  activeScreenshot === screenshotIndex ? "true" : undefined
-                }
-                onClick={() => setActiveScreenshot(screenshotIndex)}
-              />
-            ))}
-          </Flex>
-          <Button
-            size="xs"
-            minW="28px"
-            h="28px"
-            p={0}
-            rounded="sm"
-            bg="transparent"
-            color="var(--text)"
-            border="1px solid var(--line)"
-            aria-label={`Next screenshot for ${project.title}`}
-            onClick={showNext}
-          >
-            ›
-          </Button>
-        </Flex>
-      </Box>
-      <VStack align="stretch" gap={5} p={{ base: 5, md: 6 }}>
-        <Box>
-          <Heading as="h3" fontSize={{ base: "24px", md: "28px" }} letterSpacing="-0.04em" mb={3}>
-            {project.title}
-          </Heading>
-          <Text color="var(--muted)" lineHeight="1.7">
-            {project.description}
-          </Text>
-        </Box>
-        <Flex wrap="wrap" gap={2}>
-          {project.technologies.map((technology) => (
-            <Text
-              key={technology}
-              className="hover-chip"
-              px={3}
-              py={1.5}
-              rounded="sm"
-              border="1px solid var(--line)"
-              bg="var(--page)"
-              fontSize="xs"
-              fontWeight="800"
-              color="var(--muted)"
-            >
-              {technology}
-            </Text>
-          ))}
-        </Flex>
-      </VStack>
-    </Box>
   );
 }
 
@@ -472,7 +582,6 @@ export default function Home() {
   useEffect(() => {
     const sectionIds = [
       "map",
-      "projects",
       "experience",
       "foundation",
       "outside",
@@ -663,21 +772,6 @@ export default function Home() {
               CAREER
             </Link>
             <Link
-              href="#projects"
-              display="flex"
-              alignItems="center"
-              gap={1.5}
-              fontSize="xs"
-              fontWeight="700"
-              letterSpacing="0.08em"
-              color={activeSection === "projects" ? "var(--accent)" : "var(--text)"}
-              aria-current={activeSection === "projects" ? "location" : undefined}
-              _hover={{ color: "var(--accent)" }}
-            >
-              <NavIcon type="projects" />
-              PROJECTS
-            </Link>
-            <Link
               href="#foundation"
               display={{ base: "none", md: "flex" }}
               alignItems="center"
@@ -813,7 +907,7 @@ export default function Home() {
           <SystemMap />
         </Grid>
 
-        <Box id="projects" mb={{ base: 20, md: 28 }}>
+        <Box mb={{ base: 20, md: 28 }}>
           <Flex justify="space-between" align="end" mb={8}>
             <Box>
               <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
@@ -868,37 +962,11 @@ export default function Home() {
           </Grid>
         </Box>
 
-        <Box mb={{ base: 20, md: 28 }}>
-          <Flex justify="space-between" align="end" mb={8}>
-            <Box>
-              <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
-                02 / PROJECTS
-              </Text>
-              <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
-                Selected work
-              </Heading>
-            </Box>
-            <Text display={{ base: "none", md: "block" }} fontSize="sm" color="var(--quiet)">
-              Preview archive
-            </Text>
-          </Flex>
-
-          <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={5}>
-            {projects.map((project, index) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                index={index}
-              />
-            ))}
-          </Grid>
-        </Box>
-
         <Box id="experience" mb={{ base: 20, md: 28 }}>
           <Flex justify="space-between" align="end" mb={10}>
             <Box>
               <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>
-                03 / TRACE
+                02 / TRACE
               </Text>
               <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
                 Career route
@@ -983,6 +1051,50 @@ export default function Home() {
                         </Flex>
                       ))}
                     </Grid>
+                    <Box
+                      as="details"
+                      mt={4}
+                    >
+                      <Box
+                        as="summary"
+                        listStyle="none"
+                        display="flex"
+                        alignItems="center"
+                        justifyContent="space-between"
+                        w="fit-content"
+                        minH="38px"
+                        px={3}
+                        gap={4}
+                        cursor="pointer"
+                        fontSize="xs"
+                        fontWeight="800"
+                        letterSpacing="0.06em"
+                        color="var(--accent-warm)"
+                        border="1px solid var(--accent-warm)"
+                        rounded="sm"
+                        bg="color-mix(in srgb, var(--accent-warm) 7%, var(--panel))"
+                        _marker={{ display: "none" }}
+                      >
+                        <Text as="span">
+                          PROJECTS <Text as="span" color="var(--muted)">/ {item.projects.length}</Text>
+                        </Text>
+                        <Text
+                          as="span"
+                          className="career-project-chevron"
+                          aria-hidden="true"
+                          color="var(--accent-warm)"
+                          fontSize="16px"
+                          lineHeight="1"
+                        >
+                          +
+                        </Text>
+                      </Box>
+                      <VStack align="stretch" gap={3} p={4} pt={1} borderTop="1px solid var(--line)">
+                        {item.projects.map((project) => (
+                          <CareerProject key={project.title} project={project} />
+                        ))}
+                      </VStack>
+                    </Box>
                   </Box>
                 </Grid>
               ))}
@@ -998,7 +1110,7 @@ export default function Home() {
         >
           <Box>
             <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>
-              04 / BASE
+              03 / BASE
             </Text>
             <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
               Foundation
@@ -1037,7 +1149,7 @@ export default function Home() {
         >
           <Box>
             <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>
-              05 / OUTSIDE
+              04 / OUTSIDE
             </Text>
             <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
               Off the grid

@@ -165,6 +165,18 @@ main button:focus-visible {
   display: inline-flex;
 }
 
+.career-project-chevron {
+  transition: transform 180ms ease;
+}
+
+details[open] .career-project-chevron {
+  transform: rotate(45deg);
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
 .theme-light .project-dark-preview {
   display: none;
 }
