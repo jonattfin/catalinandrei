@@ -100,14 +100,14 @@ const systems = [
 
 const projects = [
   {
-    title: "Placeholder project one",
+    title: "Book Nook",
     description:
-      "A focused product interface designed around clear workflows, fast data discovery, and reliable system interactions.",
+      "A second-hand book marketplace for discovering, listing, and buying books through a focused shopping experience.",
     screenshots: [
-      "/project-placeholder-1.svg",
-      "/project-placeholder-1-alt.svg",
+      "/project-placeholder-2.svg",
+      "/project-placeholder-2-alt.svg",
     ],
-    technologies: ["React", "Next.js", "TypeScript"],
+    technologies: ["Next.js", "C#", "Aspire.NET", "GraphQL", "PostgreSQL"],
   },
   {
     title: "Placeholder project two",
@@ -226,30 +226,24 @@ function ProjectCard({
     >
       <Box position="relative" aspectRatio="16 / 10" bg="var(--page)" overflow="hidden">
         {project.screenshots.map((screenshot, screenshotIndex) => (
-          [
-            {
-              src: screenshot,
-              className: "project-dark-preview",
-            },
-            {
-              src: screenshot.replace(".svg", "-light.svg"),
-              className: "project-light-preview",
-            },
-          ].map((preview) => (
-            <Image
-              key={preview.src}
-              className={preview.className}
-              src={preview.src}
-              alt={`${project.title} screenshot ${screenshotIndex + 1}`}
-              fill
-              loading={activeScreenshot === screenshotIndex ? "eager" : "lazy"}
-              style={{
-                objectFit: "cover",
-                opacity: activeScreenshot === screenshotIndex ? 1 : 0,
-                transition: "opacity 220ms ease",
-              }}
-            />
-          ))
+          [screenshot, screenshot.replace(".svg", "-light.svg")].map(
+            (preview, previewIndex) => (
+              <Image
+                key={`${preview}-${previewIndex}`}
+                className={previewIndex === 0 ? "project-dark-preview" : "project-light-preview"}
+                src={preview}
+                alt={`${project.title} screenshot ${screenshotIndex + 1}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 800px"
+                loading={activeScreenshot === screenshotIndex ? "eager" : "lazy"}
+                style={{
+                  objectFit: "cover",
+                  opacity: activeScreenshot === screenshotIndex ? 1 : 0,
+                  transition: "opacity 220ms ease",
+                }}
+              />
+            ),
+          )
         ))}
         <Box
           position="absolute"
