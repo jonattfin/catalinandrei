@@ -177,14 +177,6 @@ details summary::-webkit-details-marker {
   display: none;
 }
 
-.theme-light .project-dark-preview {
-  display: none;
-}
-
-.theme-dark .project-light-preview {
-  display: none;
-}
-
 .data-flow-primary {
   animation: flow-primary 1.2s linear infinite;
 }
@@ -199,6 +191,13 @@ details summary::-webkit-details-marker {
   stroke: var(--page);
   stroke-width: 5px;
   stroke-linejoin: round;
+}
+
+.mermaid-architecture > svg {
+  width: 100%;
+  max-height: 440px;
+  height: auto;
+  flex: 0 0 auto;
 }
 
 @keyframes flow-primary {

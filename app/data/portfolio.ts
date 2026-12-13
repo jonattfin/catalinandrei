@@ -15,28 +15,39 @@ export const experience = [
     ],
     projects: [
       {
-        title: "Book Nook",
+        title: "Market Wizard Prototype",
         description:
-          "A focused marketplace prototype for discovering and trading second-hand books.",
-        technologies: ["Next.js", "C#", "PostgreSQL"],
-        screenshots: [
-          "/book-nook.svg",
-          "/book-nook-alt.svg",
-          "/project-placeholder-1.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/booknook",
+          "A prototype for understanding market trends and making informed decisions.",
+        technologies: ["Aspire.NET", "Next.js", "C#", "GraphQL", "Redis", "PostgreSQL", "AI tools"],
+        architecture: `flowchart LR
+  U[Investors] --> W[Next.js Frontend]
+  W --> G[GraphQL /api/graphql]
+  G --> S[ASP.NET Modular Server]
+  S --> M[Market, Catalog, Workspace, Sentiment]
+  M --> R[(Redis Cache)]
+  M --> P[(PostgreSQL)]
+  M --> X[Market and Sentiment Sources]
+  A[.NET Aspire] -.-> W
+  A -.-> S
+  A -.-> P
+  A -.-> R`,
+        repoUrl: "https://github.com/jonattfin/marketwizard",
       },
       {
-        title: "Small ideas lab",
+        title: "Book Nook Prototype",
         description:
-          "A collection of lightweight experiments used to test product concepts and technical approaches.",
-        technologies: ["React", "TypeScript", "AI tools"],
-        screenshots: [
-          "/project-placeholder-1.svg",
-          "/project-placeholder-1-alt.svg",
-          "/project-placeholder-2.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/pentafocus",
+          "A focused marketplace prototype for discovering and trading second-hand books.",
+        technologies: ["Aspire.NET", "Next.js", "C#", "GraphQL", "PostgreSQL", "AI tools"],
+        architecture: `flowchart LR
+  U[Readers and Sellers] --> W[Next.js Marketplace]
+  W --> G[Hot Chocolate GraphQL]
+  G --> S[BookNookStore]
+  S --> D[(EF In-Memory Store)]
+  W --> C[Local Cart State]
+  A[.NET Aspire] -.-> W
+  A -.-> G
+  A -.-> P[(PostgreSQL Provisioned)]`,
+        repoUrl: "https://github.com/jonattfin/booknook",
       },
     ],
   },
@@ -53,20 +64,7 @@ export const experience = [
       "JavaScript, TypeScript, and .NET bottlenecks",
       "Fast-paced Kanban delivery",
     ],
-    projects: [
-      {
-        title: "Application performance work",
-        description:
-          "Diagnosed slow paths across client and server code and delivered targeted performance improvements.",
-        technologies: ["JavaScript", "TypeScript", ".NET"],
-        screenshots: [
-          "/project-placeholder-2.svg",
-          "/project-placeholder-2-alt.svg",
-          "/project-placeholder-1.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/catalinandrei",
-      },
-    ],
+    projects: [],
   },
   {
     company: "CREATEQ",
@@ -84,28 +82,54 @@ export const experience = [
     ],
     projects: [
       {
-        title: "Autonomous frontend platform",
+        title: "Energy Platform Rebuild",
         description:
-          "Designed micro-frontend experiences and connected them to distributed application services.",
-        technologies: ["React", "Next.js", "Apollo GraphQL"],
-        screenshots: [
-          "/project-placeholder-1-alt.svg",
-          "/project-placeholder-2.svg",
-          "/project-placeholder-2-alt.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/ecosia",
-      },
-      {
-        title: "Event-driven integration",
-        description:
-          "Worked across event-based services and operational delivery pipelines.",
-        technologies: ["Kafka", ".NET Core", "PostgreSQL"],
-        screenshots: [
-          "/project-placeholder-2.svg",
-          "/project-placeholder-1.svg",
-          "/project-placeholder-1-alt.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/ecosia-api",
+          "Rebuilt the energy platform around independent microfrontend experiences and distributed C# services.",
+        technologies: ["Next.js", "Microfrontends", "Hive Gateway", "C#", "Kafka", "Redis", "PostgreSQL", "MongoDB"],
+        architecture: `flowchart LR
+  U[Platform Users] --> N[Next.js Shell]
+
+  subgraph FE[Next.js Microfrontend Stacks]
+    M1[Energy Dashboard]
+    M2[Operations Console]
+    M3[Account Portal]
+  end
+
+  N --> M1
+  N --> M2
+  N --> M3
+
+  M1 --> H[Hive Gateway]
+  M2 --> H
+  M3 --> H
+
+  subgraph S1[Energy Microservice Stack]
+    A1[C# Energy API] --> D1[(PostgreSQL)]
+  end
+
+  subgraph S2[Operations Microservice Stack]
+    A2[C# Operations API] --> D2[(MongoDB)]
+  end
+
+  subgraph S3[Account Microservice Stack]
+    A3[C# Account API] --> D3[(PostgreSQL)]
+  end
+
+  H --> A1
+  H --> A2
+  H --> A3
+
+  K[(Kafka)]
+  A1 --> K
+  A2 --> K
+  A3 --> K
+  K --> A1
+  K --> A2
+  K --> A3
+
+  A1 --> R[(Redis)]
+  A2 --> R
+  A3 --> R`,
       },
     ],
   },
@@ -122,20 +146,7 @@ export const experience = [
       "Docker and Kubernetes environments",
       "Serilog, Datadog, and Azure DevOps",
     ],
-    projects: [
-      {
-        title: "Cloud application operations",
-        description:
-          "Maintained cloud-hosted applications and microservices with a focus on reliability and observability.",
-        technologies: ["Azure", ".NET Core", "Kubernetes"],
-        screenshots: [
-          "/project-placeholder-2-alt.svg",
-          "/project-placeholder-1.svg",
-          "/project-placeholder-2.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/spot-that-fire-v3",
-      },
-    ],
+    projects: [],
   },
   {
     company: "Accenture",
@@ -150,32 +161,7 @@ export const experience = [
       "Express.js and Node.js",
       "Jest, Jasmine, Chai, and snapshot testing",
     ],
-    projects: [
-      {
-        title: "Enterprise full-stack applications",
-        description:
-          "Built user-facing React applications backed by Node.js services and reusable frontend architecture.",
-        technologies: ["React", "Redux", "Node.js"],
-        screenshots: [
-          "/project-placeholder-1.svg",
-          "/project-placeholder-2.svg",
-          "/project-placeholder-1-alt.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/cleanair-web-react",
-      },
-      {
-        title: "Frontend testing foundation",
-        description:
-          "Established unit and snapshot testing patterns for maintainable JavaScript applications.",
-        technologies: ["Jest", "Jasmine", "Webpack"],
-        screenshots: [
-          "/project-placeholder-2-alt.svg",
-          "/project-placeholder-1-alt.svg",
-          "/project-placeholder-1.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/cleanair-api",
-      },
-    ],
+    projects: [],
   },
 ] as const;
 
