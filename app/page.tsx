@@ -86,46 +86,6 @@ const experience = [
     ],
   },
   {
-    company: "MarketWizard",
-    role: "Full Stack Engineer",
-    period: "2025",
-    shortPeriod: "JUL — DEC",
-    location: "Startup",
-    description:
-      "Built fast React and Next.js interfaces with scalable data workflows and reusable component systems.",
-    highlights: [
-      "React and Next.js application interfaces",
-      "React Query, Drizzle ORM, and PostgreSQL",
-      "Reusable components designed in Storybook",
-    ],
-    projects: [
-      {
-        title: "Trading product interface",
-        description:
-          "Built and refined responsive React interfaces for market data and workflow-driven product screens.",
-        technologies: ["React", "Next.js", "React Query"],
-        screenshots: [
-          "/project-placeholder-1.svg",
-          "/project-placeholder-1-alt.svg",
-          "/project-placeholder-2.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/marketwizard-v3",
-      },
-      {
-        title: "Reusable component system",
-        description:
-          "Created Storybook-backed components and shared patterns for consistent product delivery.",
-        technologies: ["Storybook", "TypeScript", "Drizzle"],
-        screenshots: [
-          "/project-placeholder-2.svg",
-          "/project-placeholder-2-alt.svg",
-          "/project-placeholder-1.svg",
-        ],
-        repoUrl: "https://github.com/jonattfin/marketwizard",
-      },
-    ],
-  },
-  {
     company: "CREATEQ",
     role: "Full Stack Engineer",
     period: "2023 — 2025",
@@ -578,6 +538,24 @@ function SystemMap() {
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("about");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    const closeOnWideScreen = () => {
+      if (window.innerWidth >= 768) setIsMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("resize", closeOnWideScreen);
+
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("resize", closeOnWideScreen);
+    };
+  }, []);
 
   useEffect(() => {
     const sectionIds = [
@@ -652,12 +630,14 @@ export default function Home() {
       const main = document.querySelector("main");
       main?.classList.remove("theme-dark", "theme-light");
       main?.classList.add(`theme-${savedTheme}`);
-      document.querySelector("#theme-toggle")?.setAttribute(
-        "aria-label",
-        savedTheme === "dark"
-          ? "Switch to light theme"
-          : "Switch to dark theme",
-      );
+      document.querySelectorAll("[id^='theme-toggle']").forEach((button) => {
+        button.setAttribute(
+          "aria-label",
+          savedTheme === "dark"
+            ? "Switch to light theme"
+            : "Switch to dark theme",
+        );
+      });
     }
 
     return () => {
@@ -678,12 +658,14 @@ export default function Home() {
     window.localStorage.setItem("portfolio-theme", nextTheme);
     main?.classList.remove("theme-dark", "theme-light");
     main?.classList.add(`theme-${nextTheme}`);
-    document.querySelector("#theme-toggle")?.setAttribute(
-      "aria-label",
-      nextTheme === "dark"
-        ? "Switch to light theme"
-        : "Switch to dark theme",
-    );
+    document.querySelectorAll("[id^='theme-toggle']").forEach((button) => {
+      button.setAttribute(
+        "aria-label",
+        nextTheme === "dark"
+          ? "Switch to light theme"
+          : "Switch to dark theme",
+      );
+    });
   };
 
   return (
@@ -740,7 +722,11 @@ export default function Home() {
               CATALIN / ANDREI
             </Text>
           </Flex>
-          <Flex gap={{ base: 3, md: 7 }} align="center">
+          <Flex
+            display={{ base: "none", md: "flex" }}
+            gap={{ md: 7 }}
+            align="center"
+          >
             <Link
               href="#map"
               display={{ base: "none", sm: "flex" }}
@@ -833,6 +819,107 @@ export default function Home() {
               PRINT
             </Button>
           </Flex>
+          <Button
+            display={{ base: "inline-flex", md: "none" }}
+            size="sm"
+            variant="outline"
+            borderColor="var(--line)"
+            rounded="sm"
+            color="var(--text)"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            _hover={{ borderColor: "var(--accent)", color: "var(--accent)" }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              {isMenuOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              )}
+            </svg>
+          </Button>
+          <Box
+            id="mobile-navigation"
+            display={{ base: isMenuOpen ? "block" : "none", md: "none" }}
+            position="absolute"
+            top="calc(100% + 8px)"
+            left={0}
+            right={0}
+            p={3}
+            border="1px solid var(--line)"
+            rounded="sm"
+            bg="color-mix(in srgb, var(--page) 96%, transparent)"
+            backdropFilter="blur(12px)"
+            boxShadow="0 14px 34px rgba(0, 0, 0, 0.18)"
+          >
+            <VStack align="stretch" gap={1}>
+              {[
+                { href: "#map", label: "About", section: "about", icon: "about" as const },
+                { href: "#experience", label: "Career", section: "experience", icon: "career" as const },
+                { href: "#foundation", label: "Foundation", section: "foundation", icon: "foundation" as const },
+                { href: "#outside", label: "Outside", section: "outside", icon: "outside" as const },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  display="flex"
+                  alignItems="center"
+                  gap={3}
+                  px={3}
+                  py={3}
+                  rounded="sm"
+                  fontSize="xs"
+                  fontWeight="800"
+                  letterSpacing="0.08em"
+                  color={activeSection === item.section ? "var(--accent)" : "var(--text)"}
+                  aria-current={activeSection === item.section ? "location" : undefined}
+                  onClick={() => setIsMenuOpen(false)}
+                  _hover={{ bg: "var(--panel)", color: "var(--accent)" }}
+                >
+                  <NavIcon type={item.icon} />
+                  {item.label.toUpperCase()}
+                </Link>
+              ))}
+              <Flex justify="space-between" align="center" pt={2} mt={1} borderTop="1px solid var(--line)">
+                <button
+                  id="theme-toggle-mobile"
+                  className="theme-toggle"
+                  type="button"
+                  aria-label="Switch to light theme"
+                  title="Switch theme"
+                  onClick={toggleTheme}
+                >
+                  <span className="theme-sun">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                  <span className="theme-moon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+                <Button
+                  size="xs"
+                  rounded="sm"
+                  bg="var(--accent)"
+                  color="var(--accent-ink)"
+                  px={4}
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    window.print();
+                  }}
+                  _hover={{ bg: "var(--accent)" }}
+                >
+                  PRINT
+                </Button>
+              </Flex>
+            </VStack>
+          </Box>
         </Flex>
 
         <Grid
