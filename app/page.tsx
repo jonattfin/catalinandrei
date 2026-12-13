@@ -762,7 +762,7 @@ export default function Home() {
               fontSize="2xs"
               mb={7}
             >
-              Software Engineer · 10+ years
+              Product Engineer / Full-Stack Engineer · 10+ years
             </Badge>
             <Heading
               as="h1"
@@ -785,8 +785,9 @@ export default function Home() {
               color="var(--muted)"
               mb={8}
             >
-              Software Engineer connecting frontend experience, backend
-              architecture, distributed services, and reliable delivery.
+              Senior software engineer with deep React and TypeScript experience
+              and a solid C# backend background. I enjoy building complete products,
+              from user interface to database and deployment.
             </Text>
             <Flex wrap="wrap" gap={3}>
               <Link
@@ -1088,7 +1089,7 @@ export default function Home() {
         >
           <Box>
             <Text fontSize="xs" color="var(--quiet)" mb={1}>STATUS</Text>
-            <Text fontWeight="800" color="var(--accent)">Open to full stack roles · Backend focus</Text>
+            <Text fontWeight="800" color="var(--accent)">Open to full stack roles</Text>
           </Box>
         </Flex>
       </Container>

@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Catalin Andrei | Software Engineer",
+  title: "Catalin Andrei | Product Engineer / Full-Stack Engineer",
   description:
-    "Portfolio and professional experience of Catalin Andrei, Software Engineer.",
+    "Portfolio and professional experience of Catalin Andrei, Product Engineer and Full-Stack Engineer.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
