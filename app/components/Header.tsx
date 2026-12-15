@@ -55,24 +55,23 @@ export function Header({ activeSection, toggleTheme }: HeaderProps) {
     <Flex
       as="nav"
       position="fixed"
-      top={{ base: 4, md: 6 }}
+      top={{ base: 3, md: 5 }}
       left="50%"
       transform="translateX(-50%)"
-      w={{ base: "calc(100% - 40px)", md: "calc(100% - 64px)", xl: "1240px" }}
+      w={{ base: "calc(100% - 32px)", md: "calc(100% - 64px)", xl: "1180px" }}
       zIndex={100}
       justify="space-between"
       align="center"
       mb={{ base: 12, md: 16 }}
-      py={3}
+      py={{ base: 2, md: 3 }}
       px={{ base: 3, md: 4 }}
-      border="1px solid var(--line)"
-      rounded="sm"
-      bg="color-mix(in srgb, var(--page) 92%, transparent)"
-      backdropFilter="blur(12px)"
+      borderBottom="1px solid var(--line)"
+      bg="color-mix(in srgb, var(--page) 88%, transparent)"
+      backdropFilter="blur(16px)"
     >
       <Flex align="center" gap={3}>
-        <Box w="10px" h="10px" rounded="full" bg="var(--accent)" boxShadow="0 0 8px var(--accent)" />
-        <Text fontSize="sm" fontWeight="800" letterSpacing="0.12em">
+        <Box w="8px" h="8px" rounded="full" bg="var(--accent)" boxShadow="0 0 8px var(--accent)" />
+        <Text fontSize="sm" fontWeight="800" letterSpacing="-0.02em">
           CATALIN / ANDREI
         </Text>
       </Flex>
@@ -80,6 +79,7 @@ export function Header({ activeSection, toggleTheme }: HeaderProps) {
       <Flex display={{ base: "none", md: "flex" }} gap={{ md: 7 }} align="center">
         {[
           { href: "#map", label: "ABOUT", section: "about", icon: "about" as const },
+          { href: "#work", label: "WORK", section: "work", icon: "career" as const },
           { href: "#experience", label: "CAREER", section: "experience", icon: "career" as const },
           { href: "#foundation", label: "FOUNDATION", section: "foundation", icon: "foundation" as const },
           { href: "#outside", label: "OUTSIDE", section: "outside", icon: "outside" as const },
@@ -154,6 +154,7 @@ export function Header({ activeSection, toggleTheme }: HeaderProps) {
         <VStack align="stretch" gap={1}>
           {[
             { href: "#map", label: "About", section: "about", icon: "about" as const },
+            { href: "#work", label: "Work", section: "work", icon: "career" as const },
             { href: "#experience", label: "Career", section: "experience", icon: "career" as const },
             { href: "#foundation", label: "Foundation", section: "foundation", icon: "foundation" as const },
             { href: "#outside", label: "Outside", section: "outside", icon: "outside" as const },
