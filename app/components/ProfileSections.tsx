@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Box, Flex, Grid, Heading, Link, Text, VStack } from "@chakra-ui/react";
+import { Box, Flex, Grid, Heading, Link, Text, VStack } from "@chakra-ui/react";
 import { experience, systems } from "../data/portfolio";
 import { HobbyIcon } from "./Icons";
 import { MermaidArchitecture } from "./MermaidArchitecture";
@@ -13,40 +13,40 @@ export function AboutSection() {
       templateColumns={{ base: "1fr", lg: "0.78fr 1.22fr" }}
       gap={{ base: 8, lg: 12 }}
       alignItems="center"
-      minH={{ base: "auto", lg: "560px" }}
-      mb={{ base: 20, md: 28 }}
+      minH={{ base: "auto", lg: "600px" }}
+      mb={{ base: 16, md: 24 }}
+      borderBottom="1px solid var(--line)"
     >
       <Box zIndex={1}>
-        <Badge
-          rounded="sm"
-          px={3}
-          py={1.5}
-          bg="var(--panel)"
-          color="var(--accent)"
-          border="1px solid var(--line)"
+        <Text
+          color="var(--accent-warm)"
           textTransform="uppercase"
-          letterSpacing="0.16em"
+          letterSpacing="0.18em"
           fontSize="2xs"
-          mb={7}
+          fontWeight="800"
+          mb={5}
         >
-          Product Engineer / Full-Stack Engineer · 10+ years
-        </Badge>
+          PRODUCT ENGINEER / FULL-STACK ENGINEER
+        </Text>
+        <Text fontSize="sm" color="var(--text)" fontWeight="800" mb={5}>
+          Catalin Andrei
+        </Text>
         <Heading
           as="h1"
-          fontSize={{ base: "64px", sm: "82px", lg: "104px" }}
-          lineHeight="0.82"
+          fontSize={{ base: "62px", sm: "82px", lg: "104px" }}
+          lineHeight="0.9"
           letterSpacing="-0.075em"
           fontWeight="800"
           mb={8}
         >
-          Think in
+          Build
           <br />
-          <Text as="span" color="var(--accent)">systems.</Text>
+          <Text as="span" color="var(--accent)" fontFamily="Georgia, serif" fontWeight="700">what matters.</Text>
         </Heading>
         <Text
-          maxW="520px"
+          maxW="540px"
           fontSize={{ base: "lg", md: "xl" }}
-          lineHeight="1.65"
+          lineHeight="1.7"
           color="var(--muted)"
           mb={8}
         >
@@ -81,38 +81,32 @@ export function AboutSection() {
 
 export function StackSection() {
   return (
-    <Box mb={{ base: 20, md: 28 }}>
-      <Flex justify="space-between" align="end" mb={8}>
+    <Box id="stack" mb={{ base: 16, md: 24 }}>
+      <Flex justify="space-between" align="end" mb={10}>
         <Box>
           <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent)" mb={3}>
-            01 / STACK
+            01 / FOCUS
           </Text>
           <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
-            System layers
+            From interface
+            <Text as="span" fontStyle="italic" color="var(--muted)"> to infrastructure.</Text>
           </Heading>
         </Box>
-        <Text display={{ base: "none", md: "block" }} fontSize="sm" color="var(--quiet)">
-          From interface to infrastructure
-        </Text>
       </Flex>
-      <Grid templateColumns={{ base: "1fr", md: "repeat(12, 1fr)" }} gap={3} alignItems="stretch">
+      <Grid templateColumns={{ base: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }} gap={0} alignItems="stretch" borderTop="1px solid var(--line)" borderLeft="1px solid var(--line)">
         {systems.map((system, index) => (
           <Flex
             key={system.label}
-            className="hover-card"
+            className={`layer-card layer-${index + 1}`}
             direction="column"
             justify="space-between"
-            gridColumn={{ base: "1", md: `span ${[7, 5, 4, 8, 8, 4][index]}` }}
-            minH={{ base: "150px", md: index % 3 === 0 ? "190px" : "150px" }}
+            minH={{ base: "150px", md: "220px" }}
             p={5}
-            border="1px solid var(--line)"
-            rounded={{ base: "sm", md: index % 2 === 0 ? "0 24px 24px 24px" : "24px 24px 24px 0" }}
-            bg="var(--panel)"
+            borderRight="1px solid var(--line)"
+            borderBottom="1px solid var(--line)"
+            bg="transparent"
             position="relative"
-            mt={{ base: 0, md: index === 2 || index === 5 ? 5 : 0 }}
             overflow="hidden"
-            _hover={{ borderColor: "var(--accent)", transform: "translateY(-2px)" }}
-            transition="all 180ms ease"
           >
             <Text fontSize="3xs" fontWeight="800" letterSpacing="0.15em" color="var(--quiet)">
               LAYER_{String(index + 1).padStart(2, "0")}
@@ -120,6 +114,104 @@ export function StackSection() {
             <Box>
               <Text fontSize="xs" color="var(--quiet)" mb={1}>{system.label}</Text>
               <Text fontSize="lg" fontWeight="800" letterSpacing="-0.025em">{system.value}</Text>
+            </Box>
+          </Flex>
+        ))}
+      </Grid>
+    </Box>
+  );
+}
+
+export function WorkSection() {
+  const projects = [
+    {
+      number: "01",
+      category: "INDEPENDENT / PROTOTYPE",
+      title: "Market Wizard",
+      description:
+        "A market-intelligence prototype for understanding trends and making informed investment decisions.",
+      technologies: ["Next.js", "C#", "GraphQL", "Redis", "PostgreSQL", "AI"],
+      url: "https://github.com/jonattfin/marketwizard",
+    },
+    {
+      number: "02",
+      category: "INDEPENDENT / MARKETPLACE",
+      title: "Book Nook",
+      description:
+        "A focused marketplace prototype for discovering and trading second-hand books.",
+      technologies: ["Next.js", "C#", "GraphQL", "PostgreSQL", "AI"],
+      url: "https://github.com/jonattfin/booknook",
+    },
+  ];
+
+  return (
+    <Box id="work" mb={{ base: 16, md: 24 }}>
+      <Flex justify="space-between" align="end" mb={10}>
+        <Box>
+          <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>
+            02 / WORK
+          </Text>
+          <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">
+            Startup ideas
+          </Heading>
+        </Box>
+      </Flex>
+      <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={0} borderLeft="1px solid var(--line)">
+        {projects.map((project) => (
+          <Flex
+            key={project.title}
+            className={`startup-card startup-${project.number === "01" ? "1" : "2"}`}
+            direction="column"
+            minH={{ base: "340px", md: "390px" }}
+            p={{ base: 5, md: 7 }}
+            borderTop="1px solid var(--line)"
+            borderRight="1px solid var(--line)"
+            borderBottom="1px solid var(--line)"
+            rounded="sm"
+            bg="var(--panel)"
+            justify="space-between"
+          >
+            <Flex justify="space-between" align="start">
+              <Text fontSize="xs" fontWeight="800" letterSpacing="0.14em" color="var(--quiet)">
+                {project.category}
+              </Text>
+              <Text fontSize="sm" color="var(--accent-warm)" fontWeight="800">
+                {project.number}
+              </Text>
+            </Flex>
+            <Box>
+              <Heading as="h3" fontSize={{ base: "30px", md: "38px" }} letterSpacing="-0.045em" mb={4}>
+                {project.title}
+              </Heading>
+              <Text color="var(--muted)" lineHeight="1.75" mb={6}>
+                {project.description}
+              </Text>
+              <Flex wrap="wrap" gap={2} mb={6}>
+                {project.technologies.map((technology) => (
+                  <Text
+                    key={technology}
+                    px={2}
+                    py={1}
+                    border="1px solid var(--line)"
+                    rounded="sm"
+                    fontSize="xs"
+                    color="var(--quiet)"
+                  >
+                    {technology}
+                  </Text>
+                ))}
+              </Flex>
+              <Link
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                fontSize="sm"
+                fontWeight="800"
+                color="var(--text)"
+                _hover={{ color: "var(--accent)" }}
+              >
+                View project ↗
+              </Link>
             </Box>
           </Flex>
         ))}
@@ -164,8 +256,8 @@ export function CareerSection() {
     <Box id="experience" mb={{ base: 20, md: 28 }}>
       <Flex justify="space-between" align="end" mb={10}>
         <Box>
-          <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>02 / TRACE</Text>
-          <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">Career route</Heading>
+          <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>03 / EXPERIENCE</Text>
+          <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">Industry to <Text as="span" fontStyle="italic" color="var(--muted)">product.</Text></Heading>
         </Box>
         <Text display={{ base: "none", md: "block" }} fontSize="sm" color="var(--quiet)">2015 → now</Text>
       </Flex>
@@ -225,7 +317,7 @@ export function FoundationSection() {
   return (
     <Grid id="foundation" templateColumns={{ base: "1fr", md: "0.35fr 0.65fr" }} gap={{ base: 8, md: 16 }} pb={{ base: 16, md: 20 }}>
       <Box>
-        <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>03 / BASE</Text>
+        <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>04 / FOUNDATION</Text>
         <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">Foundation</Heading>
       </Box>
       <VStack align="stretch" gap={6}>
@@ -250,7 +342,7 @@ export function OutsideSection() {
   return (
     <Grid id="outside" templateColumns={{ base: "1fr", md: "0.35fr 0.65fr" }} gap={{ base: 8, md: 16 }} pb={{ base: 16, md: 20 }}>
       <Box>
-        <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>04 / OUTSIDE</Text>
+        <Text fontSize="xs" fontWeight="800" letterSpacing="0.18em" color="var(--accent-warm)" mb={3}>05 / OUTSIDE</Text>
         <Heading as="h2" fontSize={{ base: "38px", md: "52px" }} letterSpacing="-0.055em">Off the grid</Heading>
       </Box>
       <Box>

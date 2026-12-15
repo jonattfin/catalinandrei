@@ -10,13 +10,14 @@ import {
   FoundationSection,
   OutsideSection,
   StackSection,
+  WorkSection,
 } from "./components/ProfileSections";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("about");
 
   useEffect(() => {
-    const sectionIds = ["map", "experience", "foundation", "outside"];
+    const sectionIds = ["map", "stack", "work", "experience", "foundation", "outside"];
     const updateActiveSection = () => {
       const marker = 180;
       let current = "about";
@@ -122,7 +123,7 @@ export default function Home() {
   return (
     <Box
       as="main"
-      className="theme-dark"
+      className="theme-light"
       minH="100vh"
       bg="var(--page)"
       color="var(--text)"
@@ -132,26 +133,27 @@ export default function Home() {
         position="fixed"
         inset={0}
         pointerEvents="none"
-        opacity={0.3}
+        opacity={0.55}
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
+          "linear-gradient(rgba(18,32,29,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(18,32,29,.025) 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
         }}
       />
 
       <Container
         position="relative"
         w="100%"
-        maxW="1240px"
+        maxW="1260px"
         mx="auto"
-        px={{ base: 5, md: 8 }}
-        pt={{ base: 24, md: 28 }}
+        px={{ base: 5, md: 10 }}
+        pt={{ base: 20, md: 24 }}
         pb={{ base: 5, md: 8 }}
       >
         <Header activeSection={activeSection} toggleTheme={toggleTheme} />
         <AboutSection />
         <StackSection />
+        <WorkSection />
         <CareerSection />
         <FoundationSection />
         <OutsideSection />

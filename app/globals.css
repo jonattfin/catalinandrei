@@ -1,30 +1,42 @@
 :root {
-  --background: #0d1310;
-  --foreground: #edf1ed;
+  --background: #f4f3ed;
+  --foreground: #17211e;
 }
 
 .theme-dark {
-  --page: #0d1310;
-  --panel: #111713;
+  --page: #111713;
+  --panel: #171d19;
   --text: #edf1ed;
-  --muted: #aab6af;
-  --quiet: #718078;
-  --line: #26332d;
-  --accent: #aabd84;
+  --muted: #abb7af;
+  --quiet: #7f8c84;
+  --line: #2a332e;
+  --accent: #8ac47a;
   --accent-ink: #111713;
-  --accent-warm: #c0a45e;
+  --accent-warm: #c39b6a;
+  --layer-1-hover: #33452d;
+  --layer-2-hover: #2d3e4a;
+  --layer-3-hover: #4a4230;
+  --layer-4-hover: #40374d;
+  --layer-5-hover: #29443d;
+  --layer-6-hover: #4a3034;
 }
 
 .theme-light {
-  --page: #ffffff;
-  --panel: #ffffff;
-  --text: #17211e;
-  --muted: #526159;
-  --quiet: #718078;
-  --line: #d3cebe;
-  --accent: #668c35;
-  --accent-ink: #ffffff;
-  --accent-warm: #987323;
+  --page: #f4f3ed;
+  --panel: #efeee7;
+  --text: #12201d;
+  --muted: #5d6c65;
+  --quiet: #87968f;
+  --line: #d1d0c4;
+  --accent: #78b867;
+  --accent-ink: #12201d;
+  --accent-warm: #cb5d3f;
+  --layer-1-hover: #dfe8cd;
+  --layer-2-hover: #d3e2ed;
+  --layer-3-hover: #eadcba;
+  --layer-4-hover: #ddd4e8;
+  --layer-5-hover: #cee4da;
+  --layer-6-hover: #eccfd1;
 }
 
 html {
@@ -59,18 +71,13 @@ body,
 main,
 a,
 button {
-  cursor: url("/arrow-cursor.svg") 2 2, auto;
+  cursor: auto;
 }
 
 a,
 button,
 [role="button"] {
-  cursor: url("/arrow-cursor.svg") 2 2, pointer;
-}
-
-.theme-light,
-.theme-light * {
-  cursor: url("/arrow-cursor-light.svg") 2 2, auto;
+  cursor: pointer;
 }
 
 a {
@@ -129,6 +136,47 @@ main button:focus-visible {
   transform: translateY(-2px);
 }
 
+.layer-card {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.layer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.layer-card.layer-1:hover { background: var(--layer-1-hover) !important; }
+.layer-card.layer-2:hover { background: var(--layer-2-hover) !important; }
+.layer-card.layer-3:hover { background: var(--layer-3-hover) !important; }
+.layer-card.layer-4:hover { background: var(--layer-4-hover) !important; }
+.layer-card.layer-5:hover { background: var(--layer-5-hover) !important; }
+.layer-card.layer-6:hover { background: var(--layer-6-hover) !important; }
+
+.startup-card {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.startup-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.startup-card.startup-1:hover {
+  background: var(--layer-2-hover) !important;
+}
+
+.startup-card.startup-2:hover {
+  background: var(--layer-1-hover) !important;
+}
+
 .theme-toggle {
   width: 40px;
   height: 40px;
@@ -183,6 +231,26 @@ details summary::-webkit-details-marker {
 
 .data-flow-secondary {
   animation: flow-secondary 1.8s linear infinite;
+}
+
+.system-map-slide {
+  transition: opacity 700ms ease;
+}
+
+.emergency-pulse {
+  transform-origin: 188px 208px;
+  animation: emergency-pulse 2s ease-out infinite;
+}
+
+@keyframes emergency-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.6;
+  }
+  80%, 100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
 }
 
 .diagram-label {
